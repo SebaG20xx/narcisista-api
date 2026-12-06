@@ -51,4 +51,20 @@ public class NarcisistaService {
 		return resultado;
 	}
 
+	/**
+	 * CODIGO CON ERRORES INTENCIONALES para demostrar que el Quality Gate
+	 * QualityTaller2 detiene el pipeline (rama feature/qg-falla).
+	 */
+	public boolean esCapicua(long numero) {
+		String texto = String.valueOf(numero);
+		String invertido = new StringBuilder(texto).reverse().toString();
+		// Bug: compara referencias de String con == en vez de equals()
+		return texto == invertido;
+	}
+
+	public boolean esCero(double valor) {
+		// Bug: ninguna comparacion con NaN puede ser verdadera
+		return valor == Double.NaN;
+	}
+
 }
