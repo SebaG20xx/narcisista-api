@@ -9,7 +9,9 @@ import org.springframework.web.bind.annotation.RestController;
 import cl.usm.narcisistaapi.services.NarcisistaService;
 
 @RestController
-@CrossOrigin
+// Solo se permite CORS desde las webs del taller (dev 9090 y prod 9091)
+@CrossOrigin(origins = { "http://localhost:9090", "http://localhost:9091",
+		"http://127.0.0.1:9090", "http://127.0.0.1:9091" })
 public class NarcisistaController {
 
 	private final NarcisistaService narcisistaService;
